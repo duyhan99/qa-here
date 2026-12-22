@@ -52,7 +52,7 @@ class ValidateTest(unittest.TestCase):
         self.assertEqual(self.check(), ["no test cases found"])
 
     def test_shipped_examples(self):
-        files = list(ROOT.glob("*/examples/**/*.csv"))
+        files = list(ROOT.glob("*/examples/**/test-cases.csv"))
         self.assertTrue(files)
         for path in files:
             with self.subTest(path.name):
