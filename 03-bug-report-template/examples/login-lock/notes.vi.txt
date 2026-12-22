@@ -1,0 +1,4 @@
+login sai pass 5 lan ma ko bi khoa acc nha. test tren staging, chrome, may win.
+acc lock02@example.com, nhap Wrong@123456 5 lan lan nao cung bao "Email hoặc mật khẩu không đúng", lan thu 6 nhap dung pass thi vao thang trang tong quan luon
+chac do minh mo 2 tab nen no dem sai?? hoi nay thu lai 1 tab hinh nhu cung bi
+gap lam nha mai demo cho khach roi, de critical giup. can gi goi minh 0900000000
