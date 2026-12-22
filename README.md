@@ -11,7 +11,7 @@ Written in English. The prompts also accept requirements in Vietnamese, or in a 
 | 03 | [Bug Report Template](03-bug-report-template/) | Ready |
 | 04 | [Test Plan Template](04-test-plan-template/) | Ready |
 | 05 | [Python Automation Starter Kit](05-python-automation-starter/) | Ready |
-| 06 | [AI for QA Engineer Guide](06-ai-for-qa-guide/) | Planned |
+| 06 | [AI for QA Engineer Guide](06-ai-for-qa-guide/) | Ready |
 
 ## Quick start
 
@@ -22,6 +22,8 @@ Written in English. The prompts also accept requirements in Vietnamese, or in a 
 ```bash
 python tools/validate_test_cases.py my-test-cases.csv
 ```
+
+New to the toolkit? Follow [Try the whole flow](06-ai-for-qa-guide/README.md#try-the-whole-flow). To see automated tests run, start with [module 05](05-python-automation-starter/).
 
 ## Before you paste
 
