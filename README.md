@@ -7,7 +7,7 @@ Written in English. The prompts also accept requirements in Vietnamese, or in a 
 | # | Module | Status |
 |---|---|---|
 | 01 | [Test Case Generator Prompt Pack](01-test-case-generator/) | Ready |
-| 02 | [Smoke Test Checklist](02-smoke-test-checklist/) | Planned |
+| 02 | [Smoke Test Checklist](02-smoke-test-checklist/) | Ready |
 | 03 | [Bug Report Template](03-bug-report-template/) | Ready |
 | 04 | [Test Plan Template](04-test-plan-template/) | Planned |
 | 05 | [Python Automation Starter Kit](05-python-automation-starter/) | Planned |
