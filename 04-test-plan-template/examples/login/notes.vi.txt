@@ -1,0 +1,9 @@
+hop voi team sang nay (thu 2):
+- release chuc nang dang nhap thu 6 tuan nay, khach demo sang thu 6
+- QA co Lan voi Minh, Minh nghi thu 4
+- dev giao build len staging chieu thu 3
+- test chrome voi safari iphone, may android de sau
+- quen mat khau de sprint sau, chua lam
+- muon auto may case chinh bang playwright neu kip
+- phan khoa acc 15p chua biet test sao, hoi dev xem co chinh duoc gio server ko
+- PO noi test het luon cho chac
