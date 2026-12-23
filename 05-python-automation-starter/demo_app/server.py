@@ -188,7 +188,10 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(data, dict):
                 return self.reply_json(400, {"message": "body must be a JSON object"})
             if self.path == "/api/login":
-                token, errors = self.shop.login(data.get("email"), data.get("password"))
+                email, password = data.get("email", ""), data.get("password", "")
+                if not isinstance(email, str) or not isinstance(password, str):
+                    return self.reply_json(400, {"message": "email and password must be text"})
+                token, errors = self.shop.login(email, password)
                 if errors:
                     return self.reply_json(401, {"messages": errors})
                 return self.reply_json(200, {"token": token})

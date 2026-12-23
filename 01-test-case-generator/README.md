@@ -1,13 +1,14 @@
 # 01 - Test Case Generator Prompt Pack
 
-Four prompts that turn a requirement into reviewed test cases in CSV.
+Five prompts that turn a requirement into reviewed test cases in CSV.
 
 | Step | Prompt | Use it to |
 |---|---|---|
 | 1 | [Review requirement](prompts/01-review-requirement.md) | Find gaps and contradictions before writing tests |
 | 2 | [Generate test cases](prompts/02-generate-test-cases.md) | Get test cases as CSV |
 | 3 | [Review coverage](prompts/03-review-coverage.md) | Find missing, duplicate and invented cases |
-| 4 | [Generate API test cases](prompts/04-generate-api-test-cases.md) | Get API test cases from an endpoint spec, in the same CSV format |
+| 4 | [Fill in answers](prompts/05-fill-in-answers.md) | Replace `TBD` once your BA or PO has answered |
+| API | [Generate API test cases](prompts/04-generate-api-test-cases.md) | Get API test cases from an endpoint spec, in the same CSV format |
 
 Short on time? Step 2 works alone. Run step 3 in a **new chat**, so the AI is not defending its own answer.
 
@@ -30,10 +31,10 @@ Short on time? Step 2 works alone. Run step 3 in a **new chat**, so the AI is no
 | `steps` | `1. ... \| 2. ... \| 3. ...` in one cell |
 | `test_data` | Concrete values, or `None` |
 | `expected_result` | Observable result, or `TBD (Q1)` when the requirement does not say |
-| `requirement_ref` | `AC1`, or `AC1; AC4` |
+| `requirement_ref` | `AC1`, `AC1; AC4`, or your own IDs such as `US-12.1` |
 | `automation` | `Yes`, `No`, `Maybe` |
 
-`TBD (Q1)` points to a numbered open question. It stops the AI from inventing expected results: get the answer from your BA or PO, then fill it in.
+`TBD (Q1)` points to a numbered open question. It stops the AI from inventing expected results: get the answer from your BA or PO, then use [Fill in answers](prompts/05-fill-in-answers.md).
 
 Check a file from the repository root:
 

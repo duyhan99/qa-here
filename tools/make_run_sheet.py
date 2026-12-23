@@ -32,6 +32,7 @@ def make_run_sheet(source, output, ids):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     if len(sys.argv) < 4:
         print(__doc__)
         return 2

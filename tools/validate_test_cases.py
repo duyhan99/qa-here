@@ -55,14 +55,17 @@ def validate(path):
                 problems.append(f"{where}: step {index} must start with '{index}. '")
                 break
         expected = row["expected_result"]
-        if "TBD" in expected and not re.search(r"TBD \(Q\d+(, Q\d+)*\)", expected):
+        if "TBD" in expected and not re.search(r"TBD \(Q\d+([,;] Q\d+)*\)", expected):
             problems.append(f"{where}: TBD must name an open question, like TBD (Q1)")
-        if not re.fullmatch(r"AC\d+(; AC\d+)*", row["requirement_ref"]):
-            problems.append(f"{where}: requirement_ref must look like AC1 or AC1; AC4")
+        # Teams keep their own IDs, such as US-12.1, so only require a number in each
+        if not all(re.fullmatch(r"[\w.-]*\d[\w.-]*", ref) for ref in row["requirement_ref"].split("; ")):
+            problems.append(f"{where}: requirement_ref must be IDs, like AC1 or US-12.1; US-12.2")
     return problems
 
 
 def main():
+    # Redirected output on Windows cannot hold Vietnamese text by default
+    sys.stdout.reconfigure(encoding="utf-8")
     if len(sys.argv) != 2:
         print(__doc__)
         return 2

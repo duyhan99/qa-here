@@ -24,6 +24,10 @@ def test_quantity_limits(client_for, quantity, status):
     assert response.status_code == status
 
 
+def test_login_with_wrong_data_type(demo, base_url):
+    assert ShopClient(base_url).login(["a@example.com"], "x").status_code == 400
+
+
 def test_sold_out_product(client_for):
     response = client_for("a@example.com").create_order(product_id=SOLD_OUT, quantity=1)
     assert response.status_code == 409

@@ -1,6 +1,6 @@
 # Example: login
 
-A Vietnamese requirement taken through prompts 02 and 03.
+A Vietnamese requirement taken through prompts 02 and 03. The prompts have been improved since, so your results will differ.
 
 | File | Content |
 |---|---|

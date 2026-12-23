@@ -36,6 +36,7 @@ All of these happened while building this toolkit.
 | It wrote its own assumption as an expected result | A tester would report a bug, or miss one, based on a guess | Require `TBD` plus a question number |
 | With both login fields empty, one run asked which message appears. A later run, after a small prompt change, assumed the answer | The same task can give a different answer each time | Review every run. Do not trust a prompt because it worked once |
 | A test case opened a new private window, which could itself reset the counter being tested | The case could pass while the feature is broken | Ask: could this pass if the feature did not work? |
+| A test case could only run after another one had passed | One failure hides the next, and nobody can run the case alone | Require every case to set up its own state |
 | It hid a deliberately wrong password as if it were a secret | The developer lost data needed to reproduce the bug | Compare the report with your original notes |
 | It gave effort in person-days with nothing to base it on | A guess can end up in a schedule | Replace it with your own estimate |
 | A generated test only checked that a page was *not* shown | A blank page would pass too | Check for something that must be there as well |
@@ -104,8 +105,9 @@ Use one small, real feature with no confidential data.
 1. Review the requirement with [prompt 01](../01-test-case-generator/prompts/01-review-requirement.md), and get answers from your BA or PO.
 2. Draft a [one-page test plan](../04-test-plan-template/).
 3. [Generate test cases](../01-test-case-generator/prompts/02-generate-test-cases.md), then [review them](../01-test-case-generator/prompts/03-review-coverage.md) in a new chat.
-4. Pick a [smoke set](../02-smoke-test-checklist/) and run it.
-5. Write up one bug with [module 03](../03-bug-report-template/).
-6. Automate two or three stable cases with [module 05](../05-python-automation-starter/).
+4. When the open questions are answered, [fill in the answers](../01-test-case-generator/prompts/05-fill-in-answers.md).
+5. Pick a [smoke set](../02-smoke-test-checklist/) and run it.
+6. Write up one bug with [module 03](../03-bug-report-template/).
+7. Automate two or three stable cases with [module 05](../05-python-automation-starter/).
 
 At each step, note what you had to correct and how long it took compared with doing it by hand. After a few features, those notes will tell you where AI really saves your team time.

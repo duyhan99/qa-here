@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from checklist_to_markdown import to_markdown  # noqa: E402
 from make_run_sheet import make_run_sheet  # noqa: E402
+from merge_test_cases import merge  # noqa: E402
 
 CASES = ROOT / "01-test-case-generator/examples/login/test-cases.csv"
 SMOKE = ROOT / "02-smoke-test-checklist"
@@ -33,6 +34,22 @@ class ChecklistTest(unittest.TestCase):
                 self.assertEqual(len({r[0] for r in rows}), len(rows))
                 text = path.with_suffix(".md").read_text(encoding="utf-8")
                 self.assertIn(to_markdown(path), text)
+
+
+class MergeTest(unittest.TestCase):
+    def test_replaces_by_id_adds_new_and_keeps_the_rest(self):
+        header, *rows = read(CASES)
+        changed, new = list(rows[1]), list(rows[0])
+        changed[header.index("title")] = "Tiêu đề mới"
+        new[0] = "TC-900"
+        with tempfile.TemporaryDirectory() as folder:
+            changes, out = Path(folder) / "changes.csv", Path(folder) / "out.csv"
+            with open(changes, "w", encoding="utf-8", newline="") as f:
+                csv.writer(f).writerows([header, changed, new])
+            self.assertEqual(merge(CASES, changes, out), ([rows[1][0]], ["TC-900"]))
+            self.assertEqual(read(out), [header, rows[0], changed, *rows[2:], new])
+            with self.assertRaises(FileExistsError):
+                merge(CASES, changes, out)
 
 
 class RunSheetTest(unittest.TestCase):

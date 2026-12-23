@@ -24,7 +24,7 @@ SEVERITY
 - High: a main function is broken or a security rule fails, for some users or with a hard workaround
 - Medium: a function works wrongly, with a reasonable workaround
 - Low: cosmetic, or little effect on use
-Judge severity from impact, not from urgency. Deadlines belong in Notes, for whoever sets the priority.
+When unsure between two levels, choose the higher one if money, personal data or security may be involved, otherwise the lower one, and say what evidence would change it. Judge severity from impact, not from urgency. Deadlines belong in Notes, for whoever sets the priority.
 
 CHECK
 - Title: says what fails and when

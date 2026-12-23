@@ -1,4 +1,6 @@
 import csv
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -29,6 +31,22 @@ class ValidateTest(unittest.TestCase):
 
     def test_valid_file(self):
         self.assertEqual(self.check(self.row()), [])
+
+    def test_own_requirement_ids_and_several_questions(self):
+        row = self.row(requirement_ref="US-12.1; REQ-LOGIN-02", expected_result="TBD (Q1; Q2)")
+        self.assertEqual(self.check(row), [])
+
+    def test_vietnamese_output_on_a_windows_code_page(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "cases.csv"
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                csv.writer(f).writerows([COLUMNS, self.row(type="Tích cực")])
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "tools/validate_test_cases.py"), str(path)],
+                capture_output=True, env={**os.environ, "PYTHONIOENCODING": "cp1252"},
+            )
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("Tích cực", result.stdout.decode("utf-8"))
 
     def test_excel_bom(self):
         self.assertEqual(self.check(self.row(), encoding="utf-8-sig"), [])

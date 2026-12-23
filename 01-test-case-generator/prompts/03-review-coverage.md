@@ -24,7 +24,7 @@ Compare the test cases with the requirement and find:
 - Invented: an expected result the requirement does not support
 - Wrong: a case that contradicts the requirement
 - Duplicate: cases that check the same behavior
-- Not runnable: vague steps, missing data or preconditions
+- Not runnable: vague steps, missing data or preconditions, or a case that depends on another case
 
 OUTPUT
 A. Findings, most serious first, as a table: Kind | Test case or AC | Problem | Suggested fix. Quote the requirement for each Invented or Wrong finding.
@@ -39,10 +39,11 @@ id,title,type,priority,technique,preconditions,steps,test_data,expected_result,r
 - type: Positive | Negative | Boundary | Security | UI
 - priority: High | Medium | Low
 - technique: EP | BVA | Decision Table | State Transition | Error Guessing
+- preconditions: everything needed before step 1. Never require another test case to run first
 - preconditions, test_data: write None if there are none
 - steps: one cell, formatted as 1. ... | 2. ... | 3. ...
 - expected_result: observable and specific. If the input does not define it, write TBD (Q1), using the number of the matching open question. Never put an assumption here, even a labeled one
-- requirement_ref: AC1, or AC1; AC4 for several
+- requirement_ref: the requirement ID, such as AC1 or US-12.1. Separate several with a semicolon and a space: AC1; AC4
 - automation: Yes | No | Maybe
 - Wrap every data cell in double quotes. No line breaks inside a cell.
 
@@ -67,4 +68,8 @@ TEST CASES:
 ## Check the answer
 
 - Accept a finding only if the quoted requirement supports it. Reviewers, AI included, also make mistakes.
-- Merge accepted cases into your CSV and run the validator again.
+- Save the cases you accept, with the header, as `changes.csv` and merge them from the repository root. The script changes only the rows with a matching ID, adds the new ones, and keeps your original file:
+
+```bash
+python tools/merge_test_cases.py my-test-cases.csv changes.csv my-test-cases-v2.csv
+```

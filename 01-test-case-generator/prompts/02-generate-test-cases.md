@@ -33,10 +33,11 @@ id,title,type,priority,technique,preconditions,steps,test_data,expected_result,r
 - type: Positive | Negative | Boundary | Security | UI
 - priority: High | Medium | Low
 - technique: EP | BVA | Decision Table | State Transition | Error Guessing
+- preconditions: everything needed before step 1. Never require another test case to run first
 - preconditions, test_data: write None if there are none
 - steps: one cell, formatted as 1. ... | 2. ... | 3. ...
 - expected_result: observable and specific. If the input does not define it, write TBD (Q1), using the number of the matching open question. Never put an assumption here, even a labeled one
-- requirement_ref: AC1, or AC1; AC4 for several
+- requirement_ref: the requirement ID, such as AC1 or US-12.1. Separate several with a semicolon and a space: AC1; AC4
 - automation: Yes | No | Maybe
 - Wrap every data cell in double quotes. No line breaks inside a cell.
 
@@ -58,7 +59,7 @@ REQUIREMENT:
 ## Check the answer
 
 - Read section A first. If a criterion is misunderstood, its test cases are wrong too.
-- Search for `TBD`. Each one needs an answer from your BA or PO.
+- Search for `TBD`. Each one needs an answer from your BA or PO. Then run [Fill in answers](05-fill-in-answers.md).
 - For every message or number in `expected_result`, find it in the requirement. If it is not there, the AI invented it.
 - Recount boundary strings. AI models often get string lengths wrong.
 - Save the CSV block as a UTF-8 file and run `tools/validate_test_cases.py`.

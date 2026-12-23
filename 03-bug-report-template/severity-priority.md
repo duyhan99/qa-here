@@ -17,5 +17,5 @@ They are independent. "Demo tomorrow" raises priority, not severity.
 | **High severity** | Login fails for all users | Crash on a device almost nobody uses |
 | **Low severity** | Company name misspelled on the home page | Uneven spacing in the settings page |
 
-When unsure between two levels, choose the lower one and write down what evidence would raise it.
+When unsure between two levels: if money, personal data or security may be involved, choose the higher level until someone has checked. Otherwise choose the lower one. Either way, write down what evidence would change it.
 Replace these definitions with your team's own if it has them.
