@@ -1,5 +1,7 @@
 # AI-Powered QA Toolkit
 
+[![Tests](https://github.com/duyhan99/qa-here/actions/workflows/tests.yml/badge.svg)](https://github.com/duyhan99/qa-here/actions/workflows/tests.yml)
+
 Prompts, templates and a Python starter kit that take one feature from requirement to automated test.
 
 Written in English. The prompts also accept requirements in Vietnamese, or in a mix of Vietnamese and English.

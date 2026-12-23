@@ -4,7 +4,7 @@ A small pytest project with browser tests (Playwright) and API tests (requests).
 
 ## Setup
 
-You need Python 3.10 or newer. It was tested with Python 3.13 and Chromium on Linux. From this folder:
+You need Python 3.10 or newer. It is tested with Chromium on Linux, Windows and macOS after every change. From this folder:
 
 ```bash
 python -m venv .venv
