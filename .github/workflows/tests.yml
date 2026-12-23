@@ -25,6 +25,10 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Test the tools and documents
         run: python -m unittest discover -s tests
+      - name: Test the agent
+        run: |
+          pip install -r 07-qa-agent/requirements.txt
+          python -m unittest discover -s 07-qa-agent/tests
       - name: Install the starter kit
         working-directory: 05-python-automation-starter
         run: |
