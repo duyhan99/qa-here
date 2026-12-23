@@ -56,7 +56,7 @@ You do not need to install anything to use the prompts and templates.
 | [04 - Test Plan Template](04-test-plan-template/) | One-page and full templates, and a prompt that drafts either one |
 | [05 - Python Automation Starter Kit](05-python-automation-starter/) | Browser and API tests with pytest and Playwright, plus a demo shop to practise on |
 | [06 - AI for QA Engineer Guide](06-ai-for-qa-guide/) | Where AI helps, mistakes it really made here, and how to check its work |
-| [07 - QA Agent](07-qa-agent/) | A Python command that runs the test case prompts for you, checks the result and applies answers later. Needs a paid Claude API account |
+| [07 - QA Agent](07-qa-agent/) | A Python command that runs the test case prompts for you, checks the result and applies answers later. Needs a paid API account, Claude or DeepSeek |
 
 Each module works alone. To use them together on one feature, follow [Try the whole flow](06-ai-for-qa-guide/README.md#try-the-whole-flow).
 

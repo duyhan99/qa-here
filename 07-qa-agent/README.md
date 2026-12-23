@@ -16,7 +16,7 @@ The steps are fixed in code and the AI only writes the content. Strictly speakin
 
 ## Setup
 
-You need Python 3.10 or newer and a Claude API account. API use is billed separately from a Claude subscription. From this folder:
+You need Python 3.10 or newer and a Claude API account. API use is billed separately from a Claude subscription. You can also [use DeepSeek](#use-deepseek-instead). From this folder:
 
 ```bash
 pip install -r requirements.txt
@@ -39,6 +39,37 @@ On Windows PowerShell:
 ```powershell
 $env:QA_AGENT_MODEL = "your-model-id"
 ```
+
+## Use DeepSeek instead
+
+DeepSeek offers an API in the same format as Claude's, so only the settings change. This setup follows the [DeepSeek documentation](https://api-docs.deepseek.com/guides/anthropic_api/) and **has not been tried with a real DeepSeek account yet**. If it fails, please open an issue with the error message, without your key.
+
+Create a key on the DeepSeek platform, then set these in a new terminal. On macOS or Linux:
+
+```bash
+export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+export ANTHROPIC_API_KEY=your-deepseek-key
+export QA_AGENT_MODEL=deepseek-flash
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:ANTHROPIC_BASE_URL = "https://api.deepseek.com/anthropic"
+$env:ANTHROPIC_API_KEY = "your-deepseek-key"
+$env:QA_AGENT_MODEL = "deepseek-flash"
+```
+
+Always add `--no-fallback`, because fallback is a Claude feature:
+
+```bash
+python qa_agent.py --no-fallback generate ../01-test-case-generator/examples/login/requirement.vi.md --out runs/login-deepseek
+python qa_agent.py --no-fallback resume runs/login-deepseek
+```
+
+- **Go back to Claude:** close that terminal. The settings last only as long as it is open.
+- **Compare before you switch:** prices change, so check the current [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing/) and [Claude](https://platform.claude.com/docs/en/about-claude/pricing) prices, including the smaller Claude models. Run the same requirement on each and look for missing cases, and for guesses where `TBD` should be.
+- **Privacy:** your requirement goes to DeepSeek, whose [privacy policy](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html) says personal data is stored in China. Ask your company before using real requirements.
 
 ## Use it
 
@@ -88,7 +119,7 @@ After `resume`, "Look closely at" lists cases that changed although they were no
 
 ## Privacy
 
-The requirement, test cases and answers are sent to the Claude API. Remove customer data and secrets, and check that your company allows it. Run folders are ignored by git, because they contain your requirements.
+The requirement, test cases and answers are sent to the API you chose, Claude or DeepSeek. Remove customer data and secrets, and check that your company allows it. Run folders are ignored by git, because they contain your requirements.
 
 ## Tests
 
