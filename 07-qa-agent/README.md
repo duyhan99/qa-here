@@ -18,11 +18,29 @@ The steps are fixed in code and the AI only writes the content. Strictly speakin
 
 ## Setup
 
-You need Python 3.10 or newer and a Claude API account. API use is billed separately from a Claude subscription. You can also [use DeepSeek](#use-deepseek-instead). From this folder:
+You need Python 3.10 or newer and a Claude API account. API use is billed separately from a Claude subscription. You can also [use DeepSeek](#use-deepseek-instead). Check your version first:
 
 ```bash
-pip install -r requirements.txt
+python --version
 ```
+
+If it is older than 3.10, or you see `No matching distribution found for anthropic`, install a newer Python from [python.org](https://www.python.org/downloads/). Then create an environment in this folder with the new version. On macOS or Linux (replace 3.13 with your version):
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+On Windows PowerShell:
+
+```powershell
+py -3.13 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Activate the environment again whenever you open a new terminal.
 
 Sign in with the [ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart), or set an API key instead:
 
