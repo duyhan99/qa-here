@@ -1,5 +1,6 @@
 """Turn a requirement into checked test cases, then fill in answers when they arrive.
 
+    python qa_agent.py fetch PROJ-123          (optional, reads a Jira ticket)
     python qa_agent.py generate requirement.md
     python qa_agent.py resume runs/requirement
 """
@@ -247,6 +248,25 @@ def resume(llm, folder):
     return True
 
 
+def fetch(jira, key, path, extra_fields=()):
+    """Save a Jira ticket as a requirement file for a person to check."""
+    from jira import ticket_markdown
+    key = key.strip().upper()
+    if not re.fullmatch(r"[A-Z][A-Z0-9_]*-[0-9]+", key):
+        raise AgentError(f"{key!r} is not a ticket key like PROJ-123")
+    path = path or Path("requirements") / f"{key}.md"
+    if path.exists():
+        raise AgentError(f"{path} already exists. Delete it or choose another file with --out.")
+    text, notes = ticket_markdown(jira.issue(key, every_field=bool(extra_fields)), extra_fields)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    print(f"Saved {path}. Nothing was sent to the AI, and comments were not saved.")
+    for note in notes:
+        print(f"- {note}")
+    print(f"Next: open it, remove anything private, then run: python qa_agent.py generate {path}")
+    return path
+
+
 def ask_user(folder, questions):
     """Ask in the terminal and write the replies to questions.md."""
     print("\nAnswer now, or press Enter to skip.")
@@ -267,6 +287,11 @@ def parse_args(argv):
     parser.add_argument("--no-fallback", action="store_true",
                         help="for models that do not support server-side fallback")
     commands = parser.add_subparsers(dest="command", required=True)
+    ticket = commands.add_parser("fetch", help="save a Jira ticket as a requirement file")
+    ticket.add_argument("key", help="for example PROJ-123")
+    ticket.add_argument("--field", action="append", default=[], metavar="NAME",
+                        help="also read this field, for example \"Acceptance Criteria\". Can be repeated")
+    ticket.add_argument("--out", type=Path, help="default: requirements/<key>.md")
     first = commands.add_parser("generate", help="create test cases and a list of questions")
     first.add_argument("requirement", type=Path)
     first.add_argument("--out", type=Path, help="default: runs/<requirement file name>")
@@ -276,7 +301,7 @@ def parse_args(argv):
     second = commands.add_parser("resume", help="apply the answers written in questions.md")
     second.add_argument("folder", type=Path)
     args = parser.parse_args(argv)
-    if not args.model:
+    if args.command != "fetch" and not args.model:
         parser.error("choose a model with --model or QA_AGENT_MODEL, see README.md")
     return args
 
@@ -284,6 +309,14 @@ def parse_args(argv):
 def main(argv=None):
     sys.stdout.reconfigure(encoding="utf-8")
     args = parse_args(argv)
+    if args.command == "fetch":
+        from jira import Jira, JiraError
+        try:
+            fetch(Jira.from_env(), args.key, args.out, args.field)
+            return 0
+        except (AgentError, JiraError, OSError) as error:
+            print(f"Stopped: {error}", file=sys.stderr)
+            return 1
     from llm import Claude, LLMError  # here, so the checks can be tested without the SDK
     llm = None
     try:

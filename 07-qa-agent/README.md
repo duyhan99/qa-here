@@ -5,6 +5,8 @@ A Python command that runs the [module 01](../01-test-case-generator/) prompts f
 You can do the same by copying and pasting the prompts. Use this if you are comfortable with Python and do it often.
 
 ```text
+fetch:     Jira ticket -> requirement file for you to check (optional)
+
 generate:  requirement -> AI -> check -> save test cases + questions.md
                           ^        |
                           +--------+  problems are sent back, 3 attempts at most
@@ -71,6 +73,46 @@ python qa_agent.py --no-fallback resume runs/login-deepseek
 - **Compare before you switch:** prices change, so check the current [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing/) and [Claude](https://platform.claude.com/docs/en/about-claude/pricing) prices, including the smaller Claude models. Run the same requirement on each and look for missing cases, and for guesses where `TBD` should be.
 - **Privacy:** your requirement goes to DeepSeek, whose [privacy policy](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html) says personal data is stored in China. Ask your company before using real requirements.
 
+## Read a Jira ticket
+
+Optional, for Jira Cloud (`https://your-site.atlassian.net`). `fetch` saves one ticket as a requirement file. It only reads from Jira, does not use the AI, and needs no AI key.
+
+**1. Create a token** in your [Atlassian account security settings](https://id.atlassian.com/manage-profile/security/api-tokens). Choose the token with scopes, select Jira and only the scope `read:jira-work`, so the token cannot change anything. A token without scopes also works, but it can do everything your account can. Tokens expire, so note the date.
+
+**2. Set these.** On macOS or Linux:
+
+```bash
+export JIRA_SITE=https://your-site.atlassian.net
+export JIRA_EMAIL=you@example.com
+export JIRA_API_TOKEN=your-token
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:JIRA_SITE = "https://your-site.atlassian.net"
+$env:JIRA_EMAIL = "you@example.com"
+$env:JIRA_API_TOKEN = "your-token"
+```
+
+**3. Fetch the ticket:**
+
+```bash
+python qa_agent.py fetch PROJ-123
+```
+
+If your team keeps acceptance criteria in their own field, name it:
+
+```bash
+python qa_agent.py fetch PROJ-123 --field "Acceptance Criteria"
+```
+
+**4. Check the file** `requirements/PROJ-123.md`. Remove private data, and add what is missing. Then use it in `generate` below.
+
+The summary, type, description and the fields you name are saved. Comments are not saved, because they often contain customer data. If an important decision is only in a comment, copy it in yourself. Images, attachments and subtasks are not read either, but `fetch` tells you when there are any.
+
+This was tested with a fake Jira, not yet with a real site. If it fails, please open an issue with the message, without your token.
+
 ## Use it
 
 **1. Generate.** The requirement is a text or Markdown file, in English, Vietnamese or both.
@@ -119,11 +161,11 @@ After `resume`, "Look closely at" lists cases that changed although they were no
 
 ## Privacy
 
-The requirement, test cases and answers are sent to the API you chose, Claude or DeepSeek. Remove customer data and secrets, and check that your company allows it. Run folders are ignored by git, because they contain your requirements.
+The requirement, test cases and answers are sent to the API you chose, Claude or DeepSeek. Remove customer data and secrets, and check that your company allows it. Run folders and `requirements/` are ignored by git, because they contain your requirements.
 
 ## Tests
 
-The tests use a fake model, so they are free and need no account:
+The tests use a fake model and a fake Jira, so they are free and need no account:
 
 ```bash
 python -m unittest discover -s tests
