@@ -21,7 +21,7 @@ class Jira:
         site, email, token = (os.environ.get(name, "").strip() for name in names)
         missing = [name for name, value in zip(names, (site, email, token)) if not value]
         if missing:
-            raise JiraError(f"Set {', '.join(missing)} first, see Read a Jira ticket in README.md.")
+            raise JiraError(f"Set {', '.join(missing)} in .env first, see Read a Jira ticket in README.md.")
         # The token is sent to this address, so do not accept just any
         if not re.fullmatch(r"https://[a-z0-9-]+\.atlassian\.net/?", site, re.I):
             raise JiraError("JIRA_SITE must look like https://your-site.atlassian.net")

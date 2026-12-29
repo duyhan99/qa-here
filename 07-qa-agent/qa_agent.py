@@ -280,12 +280,28 @@ def ask_user(folder, questions):
     path.write_text(text, encoding="utf-8")
 
 
+def load_settings(path):
+    """Read keys and settings from a .env file, if there is one. The file wins over the terminal."""
+    from dotenv import dotenv_values
+    if not path.exists():
+        return
+    # utf-8-sig, because some Windows editors add a BOM
+    values = {k: v for k, v in dotenv_values(path, encoding="utf-8-sig", interpolate=False).items() if v}
+    if "ANTHROPIC_BASE_URL" in values and "ANTHROPIC_API_KEY" not in values:
+        # Otherwise a Claude key from the terminal could be sent to another company
+        raise AgentError(f"{path.name} sets ANTHROPIC_BASE_URL, so it must set ANTHROPIC_API_KEY too.")
+    if "ANTHROPIC_API_KEY" in values:
+        os.environ.pop("ANTHROPIC_AUTH_TOKEN", None)
+    os.environ.update(values)
+
+
 def parse_args(argv):
     parser = argparse.ArgumentParser(description="Turn a requirement into checked test cases.")
     parser.add_argument("--model", default=os.environ.get("QA_AGENT_MODEL"),
                         help="Claude model ID (or set QA_AGENT_MODEL)")
     parser.add_argument("--no-fallback", action="store_true",
-                        help="for models that do not support server-side fallback")
+                        default=os.environ.get("QA_AGENT_FALLBACK", "").lower() == "off",
+                        help="for models that do not support server-side fallback (or set QA_AGENT_FALLBACK=off)")
     commands = parser.add_subparsers(dest="command", required=True)
     ticket = commands.add_parser("fetch", help="save a Jira ticket as a requirement file")
     ticket.add_argument("key", help="for example PROJ-123")
@@ -308,6 +324,11 @@ def parse_args(argv):
 
 def main(argv=None):
     sys.stdout.reconfigure(encoding="utf-8")
+    try:
+        load_settings(Path(__file__).with_name(".env"))
+    except (AgentError, OSError, UnicodeDecodeError) as error:
+        print(f"Stopped: could not use .env: {error}", file=sys.stderr)
+        return 1
     args = parse_args(argv)
     if args.command == "fetch":
         from jira import Jira, JiraError

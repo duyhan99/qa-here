@@ -3,3 +3,8 @@ __pycache__/
 .venv/
 
 test-results/
+
+# Keys and tokens. Only the .env.example files belong in git
+.env
+.env.*
+!.env.example

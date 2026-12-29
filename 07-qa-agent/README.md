@@ -42,52 +42,40 @@ python -m pip install -r requirements.txt
 
 Activate the environment again whenever you open a new terminal.
 
-Sign in with the [ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart), or set an API key instead:
+### Your keys and settings
+
+Copy the example file, then open `.env` in this folder and fill it in. The same command works on macOS, Linux and Windows PowerShell:
 
 ```bash
-ant auth login   # or set ANTHROPIC_API_KEY
+cp .env.example .env
 ```
 
-Choose a model ID from the [models page](https://platform.claude.com/docs/en/about-claude/models/overview) and put it in `QA_AGENT_MODEL`. On macOS or Linux:
+| Setting | Value |
+|---|---|
+| `QA_AGENT_MODEL` | A model ID from the [models page](https://platform.claude.com/docs/en/about-claude/models/overview) |
+| `ANTHROPIC_API_KEY` | Your API key. Leave it empty if you sign in with `ant auth login` from the [ant CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) |
+| `JIRA_...` | Only to [read Jira tickets](#read-a-jira-ticket) |
 
-```bash
-export QA_AGENT_MODEL=your-model-id
-```
+The agent reads the file every time it runs, so you do this only once. Values in `.env` win over values set in the terminal.
 
-On Windows PowerShell:
-
-```powershell
-$env:QA_AGENT_MODEL = "your-model-id"
-```
+Git ignores `.env`, so it is not pushed. It is still plain text: do not send it to anyone, paste it into a chat, or put real keys in `.env.example`.
 
 ## Use DeepSeek instead
 
 DeepSeek offers an API in the same format as Claude's, so only the settings change. This setup follows the [DeepSeek documentation](https://api-docs.deepseek.com/guides/anthropic_api/) and **has not been tried with a real DeepSeek account yet**. If it fails, please open an issue with the error message, without your key.
 
-Create a key on the DeepSeek platform, then set these in a new terminal. On macOS or Linux:
+Create a key on the DeepSeek platform, then set these in `.env`:
 
-```bash
-export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
-export ANTHROPIC_API_KEY=your-deepseek-key
-export QA_AGENT_MODEL=deepseek-flash
+```ini
+QA_AGENT_MODEL=deepseek-flash
+ANTHROPIC_API_KEY=your-deepseek-key
+ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+QA_AGENT_FALLBACK=off
 ```
 
-On Windows PowerShell:
+The commands stay the same. Fallback must be off because it is a Claude feature.
 
-```powershell
-$env:ANTHROPIC_BASE_URL = "https://api.deepseek.com/anthropic"
-$env:ANTHROPIC_API_KEY = "your-deepseek-key"
-$env:QA_AGENT_MODEL = "deepseek-flash"
-```
-
-Always add `--no-fallback`, because fallback is a Claude feature:
-
-```bash
-python qa_agent.py --no-fallback generate ../01-test-case-generator/examples/login/requirement.vi.md --out runs/login-deepseek
-python qa_agent.py --no-fallback resume runs/login-deepseek
-```
-
-- **Go back to Claude:** close that terminal. The settings last only as long as it is open.
+- **Go back to Claude:** put your Claude model and key back, and add `#` before the last two lines.
 - **Compare before you switch:** prices change, so check the current [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing/) and [Claude](https://platform.claude.com/docs/en/about-claude/pricing) prices, including the smaller Claude models. Run the same requirement on each and look for missing cases, and for guesses where `TBD` should be.
 - **Privacy:** your requirement goes to DeepSeek, whose [privacy policy](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html) says personal data is stored in China. Ask your company before using real requirements.
 
@@ -97,20 +85,12 @@ Optional, for Jira Cloud (`https://your-site.atlassian.net`). `fetch` saves one 
 
 **1. Create a token** in your [Atlassian account security settings](https://id.atlassian.com/manage-profile/security/api-tokens). Choose the token with scopes, select Jira and only the scope `read:jira-work`, so the token cannot change anything. A token without scopes also works, but it can do everything your account can. Tokens expire, so note the date.
 
-**2. Set these.** On macOS or Linux:
+**2. Fill in `.env`** (see [Your keys and settings](#your-keys-and-settings)):
 
-```bash
-export JIRA_SITE=https://your-site.atlassian.net
-export JIRA_EMAIL=you@example.com
-export JIRA_API_TOKEN=your-token
-```
-
-On Windows PowerShell:
-
-```powershell
-$env:JIRA_SITE = "https://your-site.atlassian.net"
-$env:JIRA_EMAIL = "you@example.com"
-$env:JIRA_API_TOKEN = "your-token"
+```ini
+JIRA_SITE=https://your-site.atlassian.net
+JIRA_EMAIL=you@example.com
+JIRA_API_TOKEN=your-token
 ```
 
 **3. Fetch the ticket:**
@@ -155,7 +135,7 @@ Repeat steps 2 and 3 as answers arrive. Each run that changes cases writes a new
 | `--language Vietnamese` | Language of the test cases |
 | `--max-cases 40` | Upper limit, 25 by default |
 
-Put `--no-fallback` before `generate` or `resume` if your model does not support server-side fallback. With fallback on, another model answers if the first one declines, which can happen with security test cases.
+Set `QA_AGENT_FALLBACK=off` in `.env`, or put `--no-fallback` before `generate` or `resume`, if your model does not support server-side fallback. With fallback on, another model answers if the first one declines, which can happen with security test cases.
 
 ## What is in a run folder
 
