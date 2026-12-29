@@ -109,7 +109,7 @@ python qa_agent.py fetch PROJ-123 --field "Acceptance Criteria"
 
 The summary, type, description and the fields you name are saved. Comments are not saved, because they often contain customer data. If an important decision is only in a comment, copy it in yourself. Images, attachments and subtasks are not read either, but `fetch` tells you when there are any.
 
-This was tested with a fake Jira, not yet with a real site. If it fails, please open an issue with the message, without your token.
+The automatic tests use a fake Jira, and `fetch` has worked on a real Jira Cloud site from Windows. Compare your first file with the ticket. If something is missing or it fails, please open an issue with the message, without your token.
 
 ## Use it
 
