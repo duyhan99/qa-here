@@ -26,6 +26,12 @@ class Claude:
                 model=self.model, max_tokens=64000, messages=messages, **self.options
             ) as stream:
                 answer = stream.get_final_message()
+        except TypeError as error:
+            # The SDK raises this before sending anything if it finds no key or sign-in
+            if "authentication method" not in str(error):
+                raise
+            raise LLMError("No API key found. Nothing was sent. Set ANTHROPIC_API_KEY, "
+                           "see Setup in README.md.") from error
         except anthropic.AuthenticationError as error:
             raise LLMError("The API did not accept your credentials.") from error
         except anthropic.NotFoundError as error:

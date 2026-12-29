@@ -84,6 +84,13 @@ class ClaudeTest(unittest.TestCase):
                 with self.assertRaisesRegex(LLMError, message):
                     self.ask()
 
+    def test_missing_key_is_readable(self):
+        self.client.api_key = None
+        FakeAPI.request = None
+        with self.assertRaisesRegex(LLMError, "No API key"):
+            self.ask()
+        self.assertIsNone(FakeAPI.request)
+
     def test_api_errors_are_readable(self):
         for status, message in ((401, "credentials"), (404, "not found"), (429, "Rate limit"), (500, "500")):
             with self.subTest(status):
